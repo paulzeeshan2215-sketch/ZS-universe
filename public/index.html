@@ -4,14 +4,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>JKRankers - Free Batches</title>
+
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       background: #10121b;
       color: white;
       font-family: Arial, sans-serif;
     }
+
     header {
       padding: 22px;
       text-align: center;
@@ -19,12 +22,15 @@
       font-size: 25px;
       font-weight: bold;
     }
+
     .hero {
       text-align: center;
       padding: 35px 15px;
     }
+
     .hero h1 { font-size: 32px; }
     .hero p { color: #bfc5d6; }
+
     .batches {
       max-width: 1000px;
       margin: auto;
@@ -33,6 +39,7 @@
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 20px;
     }
+
     .batch {
       background: #1c2030;
       border-radius: 15px;
@@ -40,13 +47,16 @@
       text-align: center;
       padding-bottom: 20px;
     }
+
     .batch img {
       width: 100%;
       height: 190px;
       object-fit: cover;
     }
+
     .batch h2 { margin: 15px 5px; }
-    .batch a {
+
+    .batch a, .coming {
       display: inline-block;
       background: #f5c542;
       color: #111;
@@ -55,6 +65,12 @@
       text-decoration: none;
       font-weight: bold;
     }
+
+    .coming {
+      background: #34394b;
+      color: #cbd0df;
+    }
+
     footer {
       text-align: center;
       padding: 25px;
@@ -62,41 +78,46 @@
     }
   </style>
 </head>
+
 <body>
+
   <header>JKRankers</header>
 
   <section class="hero">
     <h1>Welcome to JKRankers</h1>
-    <p>Choose your batch and download it for free.</p>
+    <p>Choose your batch and explore free study resources.</p>
     <p>100% FREE EDUCATION</p>
   </section>
 
   <section class="batches">
+
     <div class="batch">
       <img src="/batches/chinar.jpg" alt="Chinar Batch">
       <h2>Chinar Batch</h2>
-      <a href="/batches/chinar.jpg" download>Download</a>
+      <a href="/chinar.html">View Batch</a>
     </div>
 
     <div class="batch">
       <img src="/batches/noor.jpg" alt="Noor Batch">
       <h2>Noor Batch</h2>
-      <a href="/batches/noor.jpg" download>Download</a>
+      <span class="coming">Coming Soon</span>
     </div>
 
     <div class="batch">
       <img src="/batches/shaheen.jpg" alt="Shaheen Batch">
       <h2>Shaheen Batch</h2>
-      <a href="/batches/shaheen.jpg" download>Download</a>
+      <span class="coming">Coming Soon</span>
     </div>
 
     <div class="batch">
       <img src="/batches/sultan.jpg" alt="Sultan Batch">
       <h2>Sultan Batch</h2>
-      <a href="/batches/sultan.jpg" download>Download</a>
+      <span class="coming">Coming Soon</span>
     </div>
+
   </section>
 
   <footer>© 2026 JKRankers | Free Education</footer>
+
 </body>
 </html>
