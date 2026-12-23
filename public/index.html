@@ -1,123 +1,249 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JKRankers - Free Batches</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JKRankers | 100% Free Education</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#0b0816;color:#fff;font-family:Outfit,Arial,sans-serif;overflow-x:hidden;line-height:1.6}
+a{color:inherit;text-decoration:none}
 
-  <style>
-    * { box-sizing: border-box; }
+/* background */
+.aurora{position:fixed;inset:0;z-index:-2;overflow:hidden}
+.aurora i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(90px);opacity:.28;animation:drift 14s ease-in-out infinite alternate}
+.aurora i:nth-child(1){background:#ff6a2b;top:-25vmax;left:-20vmax}
+.aurora i:nth-child(2){background:#7a3cff;top:20vh;right:-30vmax;animation-delay:-5s}
+.aurora i:nth-child(3){background:#00b3a4;bottom:-35vmax;left:10vw;animation-delay:-9s}
+@keyframes drift{to{transform:translate(12vw,10vh) scale(1.2)}}
+#leaves{position:fixed;inset:0;pointer-events:none;z-index:-1}
+.leaf{position:absolute;top:-50px;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(90px,112vh) rotate(560deg)}}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,#ffd76a,#ff8a3d,#ff3d6e);z-index:30}
 
-    body {
-      margin: 0;
-      background: #10121b;
-      color: white;
-      font-family: Arial, sans-serif;
-    }
+/* intro */
+#intro{position:fixed;inset:0;background:#0b0816;z-index:50;display:grid;place-items:center;animation:bye .6s 1.6s forwards}
+#intro .logo-svg{width:150px;animation:pop .9s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(0) rotate(-180deg)}}
+@keyframes bye{to{opacity:0;visibility:hidden}}
 
-    header {
-      padding: 22px;
-      text-align: center;
-      background: #191d2b;
-      font-size: 25px;
-      font-weight: bold;
-    }
+/* header */
+header{position:sticky;top:0;z-index:20;display:flex;justify-content:center;align-items:center;gap:12px;padding:12px;background:rgba(14,10,28,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.1)}
+header .logo-svg{width:54px;height:54px}
+.ring{transform-origin:60px 60px;animation:spin 7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.brand{font-size:clamp(28px,8vw,40px);font-weight:900;letter-spacing:1px;display:flex}
+.ch{display:inline-block;animation:drop .7s cubic-bezier(.2,1.8,.4,1) both,wave 2.8s ease-in-out infinite;animation-delay:calc(1.6s + var(--i)*.07s),calc(3s + var(--i)*.12s);text-shadow:0 0 18px rgba(255,255,255,.45)}
+.ch.hot{color:#ff9a3d;text-shadow:0 0 20px rgba(255,120,50,.85)}
+@keyframes drop{from{opacity:0;transform:translateY(-40px) rotate(-30deg) scale(2)}}
+@keyframes wave{0%,30%,100%{translate:0 0}15%{translate:0 -6px}}
 
-    .hero {
-      text-align: center;
-      padding: 35px 15px;
-    }
+/* hero */
+.hero{text-align:center;padding:60px 18px 0;position:relative}
+.badge{display:inline-block;padding:8px 20px;border-radius:50px;border:1px solid #ffb14a;background:rgba(255,160,60,.12);font-weight:800;letter-spacing:1px;animation:pulse 2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,160,60,.6)}100%{box-shadow:0 0 0 18px rgba(255,160,60,0)}}
+h1{font-size:clamp(42px,11vw,86px);line-height:1.05;margin:28px 0 14px;font-weight:900}
+.grad{display:block;background:linear-gradient(90deg,#ffd76a,#ff8a3d,#ff3d6e,#b56bff,#ffd76a);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:300% 0}}
+.typing{font-size:clamp(18px,4.8vw,24px);color:#d5d0ea;min-height:1.7em;font-weight:600}
+.typing::after{content:"|";color:#ff9a3d;animation:blink .8s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{max-width:540px;margin:10px auto 28px;color:#b9b3d3}
+.btn{display:inline-block;padding:15px 34px;border-radius:50px;font-weight:800;font-size:17px;background:linear-gradient(90deg,#ffc24a,#ff6a3d,#ff3d6e);position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(255,90,60,.45);transition:transform .25s}
+.btn:hover,.btn:active{transform:translateY(-4px) scale(1.04)}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:skewX(-20deg);animation:sweep 2.6s infinite}
+@keyframes sweep{60%,100%{left:140%}}
+.mountains{display:block;width:100%;height:130px;margin-top:40px}
 
-    .hero h1 { font-size: 32px; }
-    .hero p { color: #bfc5d6; }
+.ticker{overflow:hidden;background:linear-gradient(90deg,#ff8a3d,#ff3d6e);padding:11px 0;font-weight:800;white-space:nowrap;transform:rotate(-1.5deg) scale(1.03)}
+.ticker div{display:inline-block;animation:move 18s linear infinite}
+.ticker span{margin-right:36px}
+@keyframes move{to{transform:translateX(-50%)}}
 
-    .batches {
-      max-width: 1000px;
-      margin: auto;
-      padding: 15px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
+section.block{max-width:1000px;margin:auto;padding:70px 18px 0;text-align:center}
+h2{font-size:clamp(30px,7vw,44px);font-weight:900;margin-bottom:8px}
+h2 .grad{display:inline-block}
+body{width:100%}.ticker-wrap{overflow:hidden;padding:10px 0}
+.sub{color:#b9b3d3;margin-bottom:32px}
 
-    .batch {
-      background: #1c2030;
-      border-radius: 15px;
-      overflow: hidden;
-      text-align: center;
-      padding-bottom: 20px;
-    }
+/* chinar batch */
+.batch-wrap{max-width:520px;margin:auto;padding:3px;border-radius:28px;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(255,110,50,.35)}
+.batch-wrap::before{content:"";position:absolute;inset:-60%;background:conic-gradient(#ffd76a,#ff6a3d,#ff3d6e,#7a3cff,#ffd76a);animation:spin 5s linear infinite}
+.batch{position:relative;background:#171226;border-radius:25px;overflow:hidden;padding-bottom:30px}
+.cover{height:240px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,#ff9a3d,#8a1f3d 55%,#1d1233)}
+.cover svg{width:150px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.45));animation:float 3.5s ease-in-out infinite}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.live{position:absolute;top:14px;left:14px;z-index:2;background:#12b76a;padding:5px 14px;border-radius:50px;font-size:13px;font-weight:800}
+@keyframes float{50%{transform:translateY(-14px) rotate(6deg)}}
+.batch h3{font-size:36px;font-weight:900;margin-top:18px}
+.batch p{color:#c3bddb;padding:0 20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 14px 24px}
+.chips span{padding:7px 16px;border-radius:50px;background:rgba(255,255,255,.09);font-weight:600}
 
-    .batch img {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-    }
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.card{padding:26px 14px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:transform .3s,border-color .3s,box-shadow .3s}
+.card:hover,.card:active{transform:translateY(-8px);border-color:#ff9a3d;box-shadow:0 14px 30px rgba(255,100,60,.25)}
+.icon{font-size:42px;display:block;animation:float 3s ease-in-out infinite}
+.card h4{font-size:19px;margin-top:8px}
+.card small{color:#b9b3d3;font-size:14px}
+.soon{display:inline-block;margin-top:12px;font-size:12px;font-weight:800;letter-spacing:1px;padding:4px 12px;border-radius:50px;border:1px dashed #ffd76a;color:#ffd76a;animation:glow 1.8s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 16px rgba(255,215,106,.7)}}
 
-    .batch h2 { margin: 15px 5px; }
+.steps{display:grid;gap:14px;max-width:520px;margin:auto;text-align:left}
+.step{display:flex;gap:16px;align-items:center;padding:18px;border-radius:18px;background:rgba(255,255,255,.06)}
+.step b{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:linear-gradient(135deg,#ffc24a,#ff3d6e)}
 
-    .batch a, .coming {
-      display: inline-block;
-      background: #f5c542;
-      color: #111;
-      padding: 11px 22px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-weight: bold;
-    }
+footer{text-align:center;padding:50px 18px 30px;margin-top:80px;border-top:1px solid rgba(255,255,255,.1);color:#a9a3c4}
+footer strong{display:block;color:#fff;font-size:24px}
+#top{position:fixed;right:16px;bottom:16px;width:48px;height:48px;border:0;border-radius:50%;background:linear-gradient(135deg,#ffc24a,#ff3d6e);color:#fff;font-size:22px;cursor:pointer;z-index:25;opacity:0;pointer-events:none;transition:.3s}
+#top.show{opacity:1;pointer-events:auto}
 
-    .coming {
-      background: #34394b;
-      color: #cbd0df;
-    }
-
-    footer {
-      text-align: center;
-      padding: 25px;
-      color: #aaa;
-    }
-  </style>
+.js .reveal{opacity:0;transform:translateY(45px) scale(.95);transition:.8s cubic-bezier(.2,.9,.3,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}#intro,#leaves{display:none}.js .reveal{opacity:1;transform:none}}
+</style>
 </head>
-
 <body>
+<div id="intro"><svg class="logo-svg" viewBox="0 0 120 120" aria-hidden="true">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset=".5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient></defs>
+<circle class="ring" cx="60" cy="60" r="55" fill="none" stroke="url(#g1)" stroke-width="3" stroke-dasharray="90 30 40 30"/>
+<circle cx="60" cy="60" r="46" fill="#171226"/>
+<g transform="translate(38 14) scale(.44)"><path d="M50 2 L58 24 L72 17 L68 40 L96 32 L86 50 L98 58 L72 66 L76 78 L54 73 L53 98 L47 98 L46 73 L24 78 L28 66 L2 58 L14 50 L4 32 L32 40 L28 17 L42 24 Z" fill="url(#g1)"/></g>
+<text x="60" y="87" text-anchor="middle" font-family="Outfit,Arial" font-weight="900" font-size="29" fill="#fff">JK</text>
+<path d="M36 95 L50 91 L60 95 L72 90 L84 95" fill="none" stroke="url(#g1)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg></div>
+<div id="progress"></div>
+<div class="aurora"><i></i><i></i><i></i></div>
+<div id="leaves"></div>
 
-  <header>JKRankers</header>
+<header><svg class="logo-svg" viewBox="0 0 120 120" aria-hidden="true">
+<defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset=".5" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ff3d6e"/></linearGradient></defs>
+<circle class="ring" cx="60" cy="60" r="55" fill="none" stroke="url(#g2)" stroke-width="3" stroke-dasharray="90 30 40 30"/>
+<circle cx="60" cy="60" r="46" fill="#171226"/>
+<g transform="translate(38 14) scale(.44)"><path d="M50 2 L58 24 L72 17 L68 40 L96 32 L86 50 L98 58 L72 66 L76 78 L54 73 L53 98 L47 98 L46 73 L24 78 L28 66 L2 58 L14 50 L4 32 L32 40 L28 17 L42 24 Z" fill="url(#g2)"/></g>
+<text x="60" y="87" text-anchor="middle" font-family="Outfit,Arial" font-weight="900" font-size="29" fill="#fff">JK</text>
+<path d="M36 95 L50 91 L60 95 L72 90 L84 95" fill="none" stroke="url(#g2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><div class="brand" aria-label="JKRankers"><span class="ch hot" style="--i:0">J</span><span class="ch hot" style="--i:1">K</span><span class="ch " style="--i:2">R</span><span class="ch " style="--i:3">a</span><span class="ch " style="--i:4">n</span><span class="ch " style="--i:5">k</span><span class="ch " style="--i:6">e</span><span class="ch " style="--i:7">r</span><span class="ch " style="--i:8">s</span></div></header>
 
-  <section class="hero">
-    <h1>Welcome to JKRankers</h1>
-    <p>Choose your batch and explore free study resources.</p>
-    <p>100% FREE EDUCATION</p>
-  </section>
+<section class="hero">
+  <span class="badge">🎓 100% FREE EDUCATION</span>
+  <h1>Welcome to<span class="grad">JKRankers</span></h1>
+  <p class="typing" id="typing"></p>
+  <p class="lead">Choose your batch and explore free study resources.</p>
+  <a class="btn" href="#batch">🚀 Start Learning Free</a>
+  <svg class="mountains" viewBox="0 0 1200 130" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 130 L0 90 L170 25 L300 85 L470 8 L640 92 L790 35 L950 95 L1080 40 L1200 80 L1200 130Z" fill="#2a1d4a"/>
+    <path d="M0 130 L0 115 L220 65 L400 112 L620 60 L820 118 L1010 70 L1200 110 L1200 130Z" fill="#171028"/>
+  </svg>
+</section>
 
-  <section class="batches">
+<div class="ticker-wrap"><div class="ticker"><div id="tick"><span>🍁 CHINAR BATCH</span><span>📚 FREE LECTURES</span><span>📝 FREE NOTES</span><span>⭐ 100% FREE</span><span>🏔️ MADE FOR RANKERS</span></div></div></div>
 
+<section class="block reveal" id="batch">
+  <h2>Choose Your <span class="grad">Batch</span></h2>
+  <p class="sub">Your journey to the top starts here.</p>
+  <div class="batch-wrap">
     <div class="batch">
-      <img src="/batches/chinar.jpg" alt="Chinar Batch">
-      <h2>Chinar Batch</h2>
-      <a href="/chinar.html">View Batch</a>
+      <div class="cover">
+        <span class="live">● AVAILABLE NOW</span>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 2 L58 24 L72 17 L68 40 L96 32 L86 50 L98 58 L72 66 L76 78 L54 73 L53 98 L47 98 L46 73 L24 78 L28 66 L2 58 L14 50 L4 32 L32 40 L28 17 L42 24 Z" fill="#ffd76a"/></svg>
+        <img src="/batches/chinar.jpg" alt="Chinar Batch" onerror="this.remove()">
+      </div>
+      <h3>Chinar Batch</h3>
+      <p>Grow strong. Rise high. Rank higher.</p>
+      <div class="chips"><span>🎥 Lectures</span><span>📒 Notes</span><span>💯 Free</span></div>
+      <a class="btn" href="/chinar.html">View Batch →</a>
     </div>
+  </div>
+</section>
 
-    <div class="batch">
-      <img src="/batches/noor.jpg" alt="Noor Batch">
-      <h2>Noor Batch</h2>
-      <span class="coming">Coming Soon</span>
-    </div>
+<section class="block">
+  <h2 class="reveal">Why <span class="grad">JKRankers?</span></h2>
+  <p class="sub reveal">Learning made simple.</p>
+  <div class="grid">
+    <div class="card reveal"><span class="icon">🎥</span><h4>Lectures</h4><small>Learn at your own pace</small></div>
+    <div class="card reveal"><span class="icon">📒</span><h4>Notes</h4><small>Revise any time</small></div>
+    <div class="card reveal"><span class="icon">📱</span><h4>Mobile Friendly</h4><small>Study from your phone</small></div>
+    <div class="card reveal"><span class="icon">💯</span><h4>Totally Free</h4><small>No fees</small></div>
+  </div>
+</section>
 
-    <div class="batch">
-      <img src="/batches/shaheen.jpg" alt="Shaheen Batch">
-      <h2>Shaheen Batch</h2>
-      <span class="coming">Coming Soon</span>
-    </div>
+<section class="block">
+  <h2 class="reveal">How It <span class="grad">Works</span></h2>
+  <p class="sub reveal">Three easy steps.</p>
+  <div class="steps">
+    <div class="step reveal"><b>1</b><span>Open the Chinar Batch</span></div>
+    <div class="step reveal"><b>2</b><span>Watch lectures and read notes</span></div>
+    <div class="step reveal"><b>3</b><span>Revise daily and aim for the top 🏆</span></div>
+  </div>
+</section>
 
-    <div class="batch">
-      <img src="/batches/sultan.jpg" alt="Sultan Batch">
-      <h2>Sultan Batch</h2>
-      <span class="coming">Coming Soon</span>
-    </div>
+<section class="block">
+  <h2 class="reveal">What's <span class="grad">Next</span></h2>
+  <p class="sub reveal">New things are on the way.</p>
+  <div class="grid">
+    <div class="card reveal"><span class="icon">🧪</span><h4>Test Series</h4><span class="soon">COMING SOON</span></div>
+    <div class="card reveal"><span class="icon">❓</span><h4>Doubt Support</h4><span class="soon">COMING SOON</span></div>
+  </div>
+</section>
 
-  </section>
+<section class="block">
+  <h2 class="reveal">Follow <span class="grad">Us</span></h2>
+  <p class="sub reveal">Our social media pages are launching soon.</p>
+  <div class="grid">
+    <div class="card reveal"><span class="icon">▶️</span><h4>YouTube</h4><span class="soon">COMING SOON</span></div>
+    <div class="card reveal"><span class="icon">📸</span><h4>Instagram</h4><span class="soon">COMING SOON</span></div>
+    <div class="card reveal"><span class="icon">✈️</span><h4>Telegram</h4><span class="soon">COMING SOON</span></div>
+    <div class="card reveal"><span class="icon">💬</span><h4>WhatsApp</h4><span class="soon">COMING SOON</span></div>
+  </div>
+</section>
 
-  <footer>© 2026 JKRankers | Free Education</footer>
+<footer><strong>JKRankers</strong>Free education for every student.<br>© 2026 JKRankers | Free Education</footer>
+<button id="top" aria-label="Back to top">↑</button>
 
+<script>
+document.documentElement.classList.add('js');
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// falling chinar leaves
+if (!calm) for (let i = 0; i < 16; i++) {
+  const s = 14 + Math.random() * 20, c = ['#ff8a3d','#ff5a3d','#ffc24a','#d93a4a'][i % 4];
+  document.getElementById('leaves').insertAdjacentHTML('beforeend',
+    `<svg class="leaf" viewBox="0 0 100 100" width="${s}" style="left:${Math.random()*100}%;opacity:.6;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*15}s"><path d="M50 2 L58 24 L72 17 L68 40 L96 32 L86 50 L98 58 L72 66 L76 78 L54 73 L53 98 L47 98 L46 73 L24 78 L28 66 L2 58 L14 50 L4 32 L32 40 L28 17 L42 24 Z" fill="${c}"/></svg>`);
+}
+
+// typing text
+const lines = ['Learn Today. Rank Tomorrow.', 'Free Lectures & Notes', 'Dream Big with JKRankers'];
+const el = document.getElementById('typing');
+let l = 0, n = 0, del = false;
+(function type() {
+  if (calm) { el.textContent = lines[0]; return; }
+  el.textContent = lines[l].slice(0, n += del ? -1 : 1);
+  let wait = del ? 35 : 75;
+  if (!del && n === lines[l].length) { del = true; wait = 1500; }
+  else if (del && n === 0) { del = false; l = (l + 1) % lines.length; wait = 300; }
+  setTimeout(type, wait);
+})();
+
+document.getElementById('tick').innerHTML += document.getElementById('tick').innerHTML;
+
+// scroll animations
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+} else document.querySelectorAll('.reveal').forEach(x => x.classList.add('in'));
+
+const top_ = document.getElementById('top');
+addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  document.getElementById('progress').style.width = (scrollY / max * 100) + '%';
+  top_.classList.toggle('show', scrollY > 500);
+}, { passive: true });
+top_.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+</script>
 </body>
 </html>
