@@ -3,91 +3,100 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JKRankers | Free Educational Badges</title>
-  <meta name="description" content="JKRankers - Free educational badges and achievements for students.">
+  <title>JKRankers - Free Batches</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
+      background: #10121b;
+      color: white;
       font-family: Arial, sans-serif;
-      background: #080d19;
-      color: #fff;
     }
     header {
-      padding: 22px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #101a2d;
-      border-bottom: 1px solid #26344b;
-    }
-    .logo { font-size: 25px; font-weight: 800; color: #60a5fa; }
-    .hero {
+      padding: 22px;
       text-align: center;
-      padding: 85px 20px 65px;
-      background: linear-gradient(135deg,#10264a,#101020);
-    }
-    .hero h1 { font-size: clamp(36px,7vw,65px); margin: 0 0 15px; }
-    .hero h1 span { color: #60a5fa; }
-    .hero p { color: #c4cbd8; font-size: 17px; line-height: 1.7; }
-    .free {
-      display: inline-block;
-      margin-top: 15px;
-      background: #123d32;
-      color: #70f0b2;
-      padding: 10px 22px;
-      border-radius: 30px;
+      background: #191d2b;
+      font-size: 25px;
       font-weight: bold;
     }
-    main { max-width: 1100px; margin: auto; padding: 45px 20px; }
-    .heading { text-align: center; margin-bottom: 30px; }
-    .heading h2 { font-size: 30px; }
-    .heading p { color: #aab5c7; }
-    .empty {
-      border: 1px dashed #43536c;
-      border-radius: 18px;
-      padding: 55px 20px;
+    .hero {
       text-align: center;
-      color: #aab5c7;
-      background: #111b2c;
+      padding: 35px 15px;
     }
-    .empty .symbol { font-size: 48px; }
+    .hero h1 { font-size: 32px; }
+    .hero p { color: #bfc5d6; }
+    .batches {
+      max-width: 1000px;
+      margin: auto;
+      padding: 15px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .batch {
+      background: #1c2030;
+      border-radius: 15px;
+      overflow: hidden;
+      text-align: center;
+      padding-bottom: 20px;
+    }
+    .batch img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+    }
+    .batch h2 { margin: 15px 5px; }
+    .batch a {
+      display: inline-block;
+      background: #f5c542;
+      color: #111;
+      padding: 11px 22px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
     footer {
       text-align: center;
       padding: 25px;
-      color: #8996aa;
-      border-top: 1px solid #26344b;
+      color: #aaa;
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="logo">JKRankers</div>
-    <div>Free Education 🎓</div>
-  </header>
+  <header>JKRankers</header>
 
   <section class="hero">
-    <h1>Welcome to <span>JKRankers</span></h1>
-    <p>Celebrate your achievements. Explore educational badges.<br>
-    Learn, grow and achieve more.</p>
-    <div class="free">100% FREE FOR EVERY STUDENT</div>
+    <h1>Welcome to JKRankers</h1>
+    <p>Choose your batch and download it for free.</p>
+    <p>100% FREE EDUCATION</p>
   </section>
 
-  <main>
-    <section class="heading">
-      <h2>🏆 Free Badge Collection</h2>
-      <p>Discover and download your favourite educational badges.</p>
-    </section>
+  <section class="batches">
+    <div class="batch">
+      <img src="/batches/chinar.jpg" alt="Chinar Batch">
+      <h2>Chinar Batch</h2>
+      <a href="/batches/chinar.jpg" download>Download</a>
+    </div>
 
-    <section class="empty">
-      <div class="symbol">🏅</div>
-      <h2>Badges Coming Soon</h2>
-      <p>Our free JKRankers badge collection will be available here.</p>
-    </section>
-  </main>
+    <div class="batch">
+      <img src="/batches/noor.jpg" alt="Noor Batch">
+      <h2>Noor Batch</h2>
+      <a href="/batches/noor.jpg" download>Download</a>
+    </div>
 
-  <footer>
-    © 2026 JKRankers · Free Educational Resources
-  </footer>
+    <div class="batch">
+      <img src="/batches/shaheen.jpg" alt="Shaheen Batch">
+      <h2>Shaheen Batch</h2>
+      <a href="/batches/shaheen.jpg" download>Download</a>
+    </div>
+
+    <div class="batch">
+      <img src="/batches/sultan.jpg" alt="Sultan Batch">
+      <h2>Sultan Batch</h2>
+      <a href="/batches/sultan.jpg" download>Download</a>
+    </div>
+  </section>
+
+  <footer>© 2026 JKRankers | Free Education</footer>
 </body>
 </html>
